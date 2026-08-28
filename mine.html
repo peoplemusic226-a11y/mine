@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Untuk Kamu, Yang Paling Aku Sayang</title>
+	<style>
+		:root {
+			--ink: #30252b;
+			--muted: #76636a;
+			--rose: #d95d70;
+			--rose-dark: #a83f55;
+			--peach: #ffe5d2;
+			--cream: #fffaf5;
+			--wine: #4b2634;
+			--line: rgba(123, 71, 76, .14);
+			--shadow: 0 25px 70px rgba(112, 59, 65, .14);
+		}
+
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body {
+			margin: 0;
+			color: var(--ink);
+			background: var(--cream);
+			font-family: Georgia, 'Times New Roman', serif;
+		}
+		button { font: inherit; cursor: pointer; }
+		.page {
+			min-height: 100vh;
+			overflow: hidden;
+			background:
+				radial-gradient(circle at 90% 7%, rgba(255, 198, 172, .55), transparent 22rem),
+				radial-gradient(circle at 5% 87%, rgba(239, 185, 190, .28), transparent 26rem),
+				var(--cream);
+		}
+		.hero {
+			position: relative;
+			min-height: 93vh;
+			display: grid;
+			place-items: center;
+			padding: 64px 22px 92px;
+			text-align: center;
+		}
+		.hero:before, .hero:after {
+			content: '';
+			position: absolute;
+			border: 1px solid rgba(217, 93, 112, .16);
+			border-radius: 50%;
+			pointer-events: none;
+		}
+		.hero:before { width: 33rem; height: 33rem; right: -12rem; top: 8rem; }
+		.hero:after { width: 20rem; height: 20rem; left: -10rem; bottom: 3rem; }
+		.hero-content { position: relative; z-index: 1; max-width: 790px; animation: rise .9s ease both; }
+		.eyebrow {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			color: var(--rose-dark);
+			font: 700 11px/1.2 Arial, sans-serif;
+			letter-spacing: 2.8px;
+			text-transform: uppercase;
+		}
+		.eyebrow:before, .eyebrow:after { content: ''; width: 32px; height: 1px; background: var(--rose); }
+		h1 {
+			margin: 24px auto 18px;
+			font-size: clamp(3.2rem, 8vw, 7rem);
+			line-height: .92;
+			font-weight: 400;
+			letter-spacing: -2px;
+		}
+		h1 em { color: var(--rose); font-style: italic; }
+		.hero-copy { max-width: 490px; margin: 0 auto 36px; color: var(--muted); font-size: 1.1rem; line-height: 1.7; }
+		.primary-btn, .ghost-btn {
+			border: 0;
+			border-radius: 999px;
+			padding: 15px 25px;
+			transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+		}
+		.primary-btn { color: white; background: var(--rose); box-shadow: 0 12px 26px rgba(217, 93, 112, .25); }
+		.ghost-btn { color: var(--rose-dark); background: transparent; border: 1px solid var(--line); }
+		.primary-btn:hover, .ghost-btn:hover { transform: translateY(-3px); }
+		.primary-btn:hover { box-shadow: 0 16px 30px rgba(217, 93, 112, .34); }
+		.scroll-note {
+			position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+			color: #a58b8c; font: 10px Arial, sans-serif; letter-spacing: 2px; text-transform: uppercase;
+		}
+		.memories-section { padding-top: 86px; background: var(--wine); color: #fff8f2; }
+		.memories-section .section-label { color: #f6b0ae; }
+		.memories-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+		.memories-heading h2 { margin-bottom: 32px; }
+		.gallery-controls { display: flex; gap: 8px; padding-bottom: 38px; }
+		.gallery-arrow { width: 44px; height: 44px; border: 1px solid rgba(255, 248, 242, .3); border-radius: 50%; color: #fff8f2; background: transparent; font-size: 1.25rem; transition: background .2s ease, transform .2s ease; }
+		.gallery-arrow:hover { background: var(--rose); border-color: var(--rose); transform: translateY(-2px); }
+		.gallery-viewport { overflow: hidden; cursor: grab; touch-action: pan-y; }
+		.gallery-viewport.is-dragging { cursor: grabbing; }
+		.gallery-track { display: flex; gap: 18px; width: 100%; transition: transform .55s cubic-bezier(.22, .8, .25, 1); }
+		.gallery-card { position: relative; width: min(69vw, 520px); aspect-ratio: 4 / 5; margin: 0; overflow: hidden; background: #6e4350; flex: 0 0 auto; }
+		.gallery-card img { width: 100%; height: 100%; display: block; object-fit: cover; filter: saturate(.88); transition: transform .7s ease; user-select: none; pointer-events: none; }
+		.gallery-card:hover img { transform: scale(1.04); }
+		.gallery-card:after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 52%, rgba(30, 10, 20, .72)); pointer-events: none; }
+		.gallery-caption { position: absolute; z-index: 1; right: 22px; bottom: 19px; left: 22px; display: flex; justify-content: space-between; align-items: end; color: white; }
+		.gallery-caption strong { font-size: 1.35rem; font-weight: 400; }
+		.gallery-caption span { color: #f5cbc1; font: 10px Arial, sans-serif; letter-spacing: 1.8px; text-transform: uppercase; }
+		.gallery-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; color: #dcbec0; font: 10px Arial, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; }
+		.gallery-dots { display: flex; gap: 7px; }
+		.gallery-dot { width: 28px; height: 3px; padding: 0; border: 0; background: rgba(255, 255, 255, .3); transition: background .2s ease, width .2s ease; }
+		.gallery-dot.active { width: 48px; background: #f6b0ae; }
+		section { padding: 105px 22px; }
+		.section-inner { max-width: 930px; margin: auto; }
+		.section-label { color: var(--rose-dark); font: 700 11px Arial, sans-serif; letter-spacing: 2px; text-transform: uppercase; }
+		h2 { margin: 14px 0 42px; font-size: clamp(2.3rem, 5vw, 4.2rem); font-weight: 400; line-height: 1.02; }
+		.letter-section { background: #f9eee8; }
+		.letter {
+			position: relative; max-width: 700px; margin: auto; padding: clamp(28px, 6vw, 62px);
+			background: rgba(255, 250, 245, .8); border: 1px solid rgba(123, 71, 76, .1); box-shadow: var(--shadow);
+		}
+		.letter:before { content: '"'; position: absolute; top: -35px; left: 26px; color: var(--rose); font-size: 9rem; line-height: 1; opacity: .3; }
+		.letter p { margin: 0 0 19px; font-size: 1.15rem; line-height: 1.8; }
+		.signature { margin-top: 30px !important; color: var(--rose-dark); font-style: italic; }
+		.secret { max-height: 0; overflow: hidden; opacity: 0; transition: max-height .7s ease, opacity .7s ease; }
+		.secret.open { max-height: 160px; opacity: 1; }
+		.reasons { background: var(--cream); }
+		.reason-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+		.reason {
+			min-height: 220px; padding: 25px; display: flex; flex-direction: column; justify-content: space-between;
+			background: white; border: 1px solid var(--line); transition: transform .3s ease, box-shadow .3s ease;
+		}
+		.reason:hover { transform: translateY(-7px) rotate(-1deg); box-shadow: var(--shadow); }
+		.reason:nth-child(2) { transform: translateY(28px); background: var(--peach); }
+		.reason:nth-child(2):hover { transform: translateY(21px) rotate(1deg); }
+		.reason-number { color: var(--rose); font: 700 12px Arial, sans-serif; }
+		.reason h3 { margin: 18px 0 8px; font-size: 1.45rem; font-weight: 400; }
+		.reason p { margin: 0; color: var(--muted); line-height: 1.55; font-size: .95rem; }
+		.ask-section { padding-bottom: 125px; text-align: center; }
+		.ask-section h2 { max-width: 620px; margin: 14px auto 25px; }
+		.ask-section p { color: var(--muted); margin-bottom: 28px; }
+		.actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+		#answer { min-height: 30px; margin-top: 25px; color: var(--rose-dark); font-style: italic; }
+		footer { padding: 22px; text-align: center; color: #a58b8c; font: 10px Arial, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; }
+		.burst { position: fixed; z-index: 5; pointer-events: none; color: var(--rose); animation: float-up 1.3s ease-out forwards; font-size: 22px; }
+		@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+		@keyframes float-up { from { opacity: 1; transform: translate(0, 0) scale(.8) rotate(0); } to { opacity: 0; transform: translate(var(--x), -110px) scale(1.5) rotate(25deg); } }
+		@media (max-width: 650px) {
+			.hero { min-height: 86vh; }
+			section { padding: 80px 18px; }
+			.memories-heading { display: block; }
+			.gallery-controls { padding-bottom: 24px; }
+			.gallery-card { width: 100%; }
+			.gallery-footer { display: block; line-height: 1.5; }
+			.gallery-dots { margin-top: 12px; }
+			.reason-grid { grid-template-columns: 1fr; }
+			.reason, .reason:nth-child(2) { min-height: auto; transform: none; }
+			.reason:nth-child(2):hover { transform: translateY(-7px) rotate(1deg); }
+			h1 { letter-spacing: -1px; }
+		}
+	</style>
+</head>
+<body>
+	<main class="page">
+		<header class="hero">
+			<div class="hero-content">
+				<div class="eyebrow">sebuah pesan kecil</div>
+				<h1>Untuk kamu,<br><em>yang selalu di hati.</em></h1>
+				<p class="hero-copy">Aku mungkin tidak selalu pandai mengatakannya. Jadi kali ini, biarkan halaman ini yang bicara untukku.</p>
+				<button class="primary-btn" id="startButton">Buka pelan-pelan</button>
+			</div>
+			<div class="scroll-note">ada sesuatu di bawah</div>
+		</header>
+
+		<section class="memories-section" id="memoriesSection">
+			<div class="section-inner">
+				<div class="section-label">potongan cerita kita</div>
+				<div class="memories-heading">
+					<h2>Hal-hal kecil<br>yang ingin kuingat.</h2>
+					<div class="gallery-controls" aria-label="Navigasi foto">
+						<button class="gallery-arrow" id="previousPhoto" aria-label="Foto sebelumnya">&#8592;</button>
+						<button class="gallery-arrow" id="nextPhoto" aria-label="Foto berikutnya">&#8594;</button>
+					</div>
+				</div>
+				<div class="gallery-viewport" id="galleryViewport">
+					<div class="gallery-track" id="galleryTrack">
+						<figure class="gallery-card"><img src="asset/sisca1.jpg" alt="Momen indah bersama" draggable="false"><figcaption class="gallery-caption"><strong>Awal yang indah</strong><span>01 / 06</span></figcaption></figure>
+						<figure class="gallery-card"><img src="asset/sisca2.jpg" alt="Senyum yang selalu dirindukan" draggable="false"><figcaption class="gallery-caption"><strong>Senyummu</strong><span>02 / 06</span></figcaption></figure>
+						<figure class="gallery-card"><img src="asset/sisca3.jpg" alt="Kebersamaan kita" draggable="false"><figcaption class="gallery-caption"><strong>Di sampingmu</strong><span>03 / 06</span></figcaption></figure>
+						<figure class="gallery-card"><img src="asset/sisca4.jpg" alt="Kenangan manis berdua" draggable="false"><figcaption class="gallery-caption"><strong>Kenangan manis</strong><span>04 / 06</span></figcaption></figure>
+						<figure class="gallery-card"><img src="asset/sisca5.jpg" alt="Hari yang terasa istimewa" draggable="false"><figcaption class="gallery-caption"><strong>Hari istimewa</strong><span>05 / 06</span></figcaption></figure>
+						<figure class="gallery-card"><img src="asset/sisca6.jpg" alt="Kita, selalu" draggable="false"><figcaption class="gallery-caption"><strong>Kita, selalu</strong><span>06 / 06</span></figcaption></figure>
+					</div>
+				</div>
+				<div class="gallery-footer"><span>Geser untuk melihat lebih banyak</span><div class="gallery-dots" id="galleryDots" aria-label="Pilih foto"></div></div>
+			</div>
+		</section>
+
+		<section class="letter-section" id="letterSection">
+			<div class="section-inner">
+				<div class="section-label">surat untukmu</div>
+				<h2>Kalau hari ini<br>kamu butuh alasan...</h2>
+				<article class="letter">
+					<p>Alasannya adalah: kamu.</p>
+					<p>Terima kasih sudah hadir dengan cara yang sederhana, tapi berhasil membuat hari-hariku terasa jauh lebih berarti. Kamu punya cara unik untuk membuatku tersenyum hanya dengan satu pesan singkat.</p>
+					<div class="secret" id="secretMessage">
+						<p>Dan diam-diam, aku selalu menantikan cerita-cerita kecilmu. Bahkan yang tidak penting sekalipun. Karena kalau dari kamu, semuanya jadi penting.</p>
+					</div>
+					<p class="signature">Dengan rasa yang makin hari makin tidak bisa disembunyikan,<br>aku.</p>
+					<button class="ghost-btn" id="secretButton">Ada satu kalimat lagi</button>
+				</article>
+			</div>
+		</section>
+
+		<section class="reasons">
+			<div class="section-inner">
+				<div class="section-label">tiga hal kecil</div>
+				<h2>Kenapa kamu<br>begitu istimewa?</h2>
+				<div class="reason-grid">
+					<article class="reason"><span class="reason-number">01 / CARA KAMU</span><div><h3>Senyummu</h3><p>Entah bagaimana, tapi senyummu selalu datang dengan efek samping: hariku jadi lebih baik.</p></div></article>
+					<article class="reason"><span class="reason-number">02 / CARA KAMU</span><div><h3>Perhatian kecilmu</h3><p>Kamu ingat hal-hal kecil tentangku. Itu bukan kecil. Itu alasan aku merasa begitu disayang.</p></div></article>
+					<article class="reason"><span class="reason-number">03 / CARA KAMU</span><div><h3>Dirimu sendiri</h3><p>Tidak perlu menjadi siapa-siapa. Menjadi kamu saja sudah lebih dari cukup untuk membuatku jatuh hati.</p></div></article>
+				</div>
+			</div>
+		</section>
+
+		<section class="ask-section">
+			<div class="section-label">sekarang giliranku bertanya</div>
+			<h2>Jadi... bolehkah aku terus menyayangimu?</h2>
+			<p>Jawab jujur. Tapi hati-hati, aku sudah menyiapkan senyum paling lebar.</p>
+			<div class="actions">
+				<button class="primary-btn" id="yesButton">Boleh, dong</button>
+				<button class="ghost-btn" id="maybeButton">Aku pikir-pikir dulu</button>
+			</div>
+			<div id="answer" aria-live="polite"></div>
+		</section>
+		<footer>dibuat khusus untuk seseorang yang tidak biasa</footer>
+	</main>
+
+	<script>
+		const startButton = document.getElementById('startButton');
+		const galleryViewport = document.getElementById('galleryViewport');
+		const galleryTrack = document.getElementById('galleryTrack');
+		const previousPhoto = document.getElementById('previousPhoto');
+		const nextPhoto = document.getElementById('nextPhoto');
+		const galleryDots = document.getElementById('galleryDots');
+		const letterSection = document.getElementById('letterSection');
+		const secretButton = document.getElementById('secretButton');
+		const secretMessage = document.getElementById('secretMessage');
+		const yesButton = document.getElementById('yesButton');
+		const maybeButton = document.getElementById('maybeButton');
+		const answer = document.getElementById('answer');
+		let galleryIndex = 0;
+		let galleryStartX = 0;
+		let galleryDragging = false;
+
+		function updateGallery() {
+			const firstCard = galleryTrack.children[0];
+			const activeCard = galleryTrack.children[galleryIndex];
+			galleryTrack.style.transform = `translateX(-${activeCard.offsetLeft - firstCard.offsetLeft}px)`;
+			galleryDots.querySelectorAll('.gallery-dot').forEach((dot, index) => dot.classList.toggle('active', index === galleryIndex));
+		}
+		galleryTrack.querySelectorAll('.gallery-card').forEach((_, index) => {
+			const dot = document.createElement('button');
+			dot.className = `gallery-dot${index === 0 ? ' active' : ''}`;
+			dot.setAttribute('aria-label', `Tampilkan foto ${index + 1}`);
+			dot.addEventListener('click', () => { galleryIndex = index; updateGallery(); });
+			galleryDots.appendChild(dot);
+		});
+		previousPhoto.addEventListener('click', () => { galleryIndex = Math.max(0, galleryIndex - 1); updateGallery(); });
+		nextPhoto.addEventListener('click', () => { galleryIndex = Math.min(galleryTrack.children.length - 1, galleryIndex + 1); updateGallery(); });
+		galleryViewport.addEventListener('pointerdown', (event) => { galleryDragging = true; galleryStartX = event.clientX; galleryViewport.classList.add('is-dragging'); galleryViewport.setPointerCapture(event.pointerId); });
+		galleryViewport.addEventListener('pointerup', (event) => {
+			if (!galleryDragging) return;
+			galleryDragging = false;
+			galleryViewport.classList.remove('is-dragging');
+			if (Math.abs(event.clientX - galleryStartX) > 45) galleryIndex += event.clientX < galleryStartX ? 1 : -1;
+			galleryIndex = Math.max(0, Math.min(galleryTrack.children.length - 1, galleryIndex));
+			updateGallery();
+		});
+		galleryViewport.addEventListener('pointercancel', () => {
+			galleryDragging = false;
+			galleryViewport.classList.remove('is-dragging');
+		});
+		window.addEventListener('resize', updateGallery);
+
+		startButton.addEventListener('click', () => letterSection.scrollIntoView({ behavior: 'smooth' }));
+		secretButton.addEventListener('click', () => {
+			secretMessage.classList.toggle('open');
+			secretButton.textContent = secretMessage.classList.contains('open') ? 'Aku sudah bilang semuanya' : 'Ada satu kalimat lagi';
+		});
+
+		function celebrate() {
+			answer.textContent = 'Aku tahu kamu akan memilih jawaban paling manis. Sekarang, sini.';
+			for (let index = 0; index < 18; index += 1) {
+				const burst = document.createElement('span');
+				burst.className = 'burst';
+				burst.textContent = '<3';
+				burst.style.left = `${45 + Math.random() * 10}%`;
+				burst.style.top = `${58 + Math.random() * 8}%`;
+				burst.style.setProperty('--x', `${(Math.random() - .5) * 260}px`);
+				burst.style.animationDelay = `${Math.random() * .25}s`;
+				document.body.appendChild(burst);
+				setTimeout(() => burst.remove(), 1600);
+			}
+		}
+		yesButton.addEventListener('click', celebrate);
+		maybeButton.addEventListener('click', () => {
+			answer.textContent = 'Baiklah... aku tunggu. Tapi boleh sambil tetap dekat-dekat, kan?';
+			maybeButton.style.transform = `translate(${(Math.random() - .5) * 70}px, ${(Math.random() - .5) * 20}px)`;
+		});
+	</script>
+</body>
+</html>
